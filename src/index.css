@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('leaflet/dist/leaflet.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-[#000000] text-[#FAFAFA] overflow-x-hidden;
+    cursor: default; /* No custom cursor */
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Custom Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #000000; }
+  ::-webkit-scrollbar-thumb {
+    background: #262626;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #404040; }
+  * { scrollbar-width: thin; scrollbar-color: #262626 #000000; }
+
+  /* ── Focus Visible Rings ── */
+  :focus-visible {
+    outline: 1px solid #FFFFFF;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+  }
+}
+
+@layer components {
+  /* ── Flat Premium Card (No Glass) ── */
+  .pro-glass, .pro-glass-cyan, .pro-glass-violet {
+    background: #0A0A0A;
+    border: 1px solid #1A1A1A;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ── Bento Card (Flat, No Tracker) ── */
+  .bento-card {
+    background: #050505;
+    border: 1px solid #1A1A1A;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bento-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+  }
+
+  /* ── Spotlight Overlay Deleted ── */
+  .spotlight-container { position: relative; overflow: hidden; }
+
+  /* ── Status Badges ── */
+  .status-online  { @apply inline-flex items-center gap-1.5 text-city-green; }
+  .status-warning { @apply inline-flex items-center gap-1.5 text-city-amber; }
+  .status-critical{ @apply inline-flex items-center gap-1.5 text-city-red; }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+  }
+
+  /* ── Data Value Display ── */
+  .metric-value {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  /* ── Flat Text (No Gradients) ── */
+  .text-gradient-cyan { color: #FFFFFF; }
+  .text-gradient-green { color: #10B981; }
+
+  /* ── Shimmer Skeleton (Fast Muted) ── */
+  .skeleton {
+    background: linear-gradient(90deg, #171717 25%, #262626 50%, #171717 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+    border-radius: 4px;
+  }
+
+  /* ── Alert Strip ── */
+  .alert-critical {
+    border-left: 2px solid #EF4444;
+  }
+
+  /* ── Nav Item ── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-city-muted font-medium text-[15px] transition-colors duration-100 cursor-pointer select-none;
+  }
+  .nav-item:hover { @apply text-white bg-[#111111]; }
+  .nav-item.active {
+    @apply bg-white text-black;
+  }
+
+  /* ── Button Variants ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium text-[12px] bg-white text-black transition-colors duration-100;
+  }
+  .btn-primary:hover {
+    @apply bg-gray-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md font-medium text-[12px] text-city-muted border border-city-border transition-colors duration-100;
+  }
+  .btn-ghost:hover { @apply border-white/20 text-white bg-[#111]; }
+
+  /* ── Input ── */
+  .city-input {
+    @apply w-full bg-[#0A0A0A] border border-city-border rounded-lg px-3 py-2 text-[13px] text-white placeholder-city-muted focus:outline-none focus:border-white/50 transition-colors duration-100;
+  }
+
+  /* ── Progress Bar (Solid) ── */
+  .progress-bar {
+    height: 3px; border-radius: 999px; background: #1A1A1A; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 999px; transition: width 0.3s ease;
+    background: #FFFFFF;
+  }
+
+  /* ── Tag / Badge ── */
+  .tag { @apply inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium tracking-wide uppercase; }
+  .tag-cyan   { @apply tag bg-white text-black; }
+  .tag-green  { @apply tag bg-city-green/10 text-city-green border border-city-green/20; }
+  .tag-amber  { @apply tag bg-city-amber/10 text-city-amber border border-city-amber/20; }
+  .tag-red    { @apply tag bg-city-red/10 text-city-red border border-city-red/20; }
+  .tag-violet { @apply tag bg-[#262626] text-[#A3A3A3] border border-[#404040]; }
+
+  /* ── Map Container ── */
+  .map-container { background: #000000; border-radius: 12px; overflow: hidden; }
+
+  /* ── Scrollable area ── */
+  .scroll-area { overflow-y: auto; scrollbar-width: thin; }
+
+  /* Legacy backwards-compatibility wrapper */
+  .cyber-panel { @apply bento-card p-5; }
+  .cyber-accent-top { display: none; }
+  .cyber-accent-critical { display: none; }
+  .cyber-btn { @apply btn-ghost; }
+  
+  /* Fallbacks */
+  .text-primary-400 { color: #FFFFFF !important; }
+  .text-primary-500 { color: #A3A3A3 !important; }
+  .text-critical-400 { color: #EF4444 !important; }
+  .text-warning-400 { color: #F59E0B !important; }
+  .text-stable-400 { color: #10B981 !important; }
+  .bg-surface { background-color: #0A0A0A !important; }
+  .border-primary-900 { border-color: #171717 !important; }
+  .border-primary-400 { border-color: #FFFFFF !important; }
+  .bg-primary-900\/30 { background-color: #111111 !important; }
+  
+  /* Kill gradients */
+  [class*="bg-gradient"], [class*="text-gradient"] { background: none !important; -webkit-text-fill-color: initial !important; }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATION HELPERS
+═══════════════════════════════════════════════ */
+.animate-in { animation: fade-in-up 0.3s ease-out both; }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE BENTO GRID
+═══════════════════════════════════════════════ */
+.bento-grid {
+  display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr);
+}
+@media (max-width: 1280px) { .bento-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 1024px) { .bento-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .bento-grid { grid-template-columns: 1fr; } }
+.bento-span-2 { grid-column: span 2; }
+.bento-span-3 { grid-column: span 3; }
+.bento-row-2  { grid-row: span 2; }
+
+/* ═══════════════════════════════════════════════
+   MARQUEE STRIP
+═══════════════════════════════════════════════ */
+.marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+.mapboxgl-ctrl-logo { display: none !important; }
+.mapboxgl-ctrl-attrib { display: none !important; }
